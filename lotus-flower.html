@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五瓣莲花</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .lotus-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+
+        svg {
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .petal {
+            animation: gentle-sway 3s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .petal:nth-child(1) { animation-delay: 0s; }
+        .petal:nth-child(2) { animation-delay: 0.6s; }
+        .petal:nth-child(3) { animation-delay: 1.2s; }
+        .petal:nth-child(4) { animation-delay: 1.8s; }
+        .petal:nth-child(5) { animation-delay: 2.4s; }
+
+        @keyframes gentle-sway {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .center-circle {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>五瓣莲花</h1>
+        <div class="lotus-container">
+            <svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- 定义渐变色 -->
+                <defs>
+                    <radialGradient id="petalGradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#ffc0cb;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff69b4;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:0.9" />
+                    </radialGradient>
+
+                    <radialGradient id="centerGradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#fff700;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffa500;stop-opacity:1" />
+                    </radialGradient>
+                </defs>
+
+                <!-- 花瓣 1 (顶部) -->
+                <ellipse class="petal" cx="200" cy="120" rx="45" ry="90"
+                         fill="url(#petalGradient)"
+                         stroke="#ff1493" stroke-width="2"/>
+
+                <!-- 花瓣 2 (右上) -->
+                <ellipse class="petal" cx="286" cy="171" rx="45" ry="90"
+                         transform="rotate(72 200 200)"
+                         fill="url(#petalGradient)"
+                         stroke="#ff1493" stroke-width="2"/>
+
+                <!-- 花瓣 3 (右下) -->
+                <ellipse class="petal" cx="253" cy="280" rx="45" ry="90"
+                         transform="rotate(144 200 200)"
+                         fill="url(#petalGradient)"
+                         stroke="#ff1493" stroke-width="2"/>
+
+                <!-- 花瓣 4 (左下) -->
+                <ellipse class="petal" cx="147" cy="280" rx="45" ry="90"
+                         transform="rotate(216 200 200)"
+                         fill="url(#petalGradient)"
+                         stroke="#ff1493" stroke-width="2"/>
+
+                <!-- 花瓣 5 (左上) -->
+                <ellipse class="petal" cx="114" cy="171" rx="45" ry="90"
+                         transform="rotate(288 200 200)"
+                         fill="url(#petalGradient)"
+                         stroke="#ff1493" stroke-width="2"/>
+
+                <!-- 花心 -->
+                <circle class="center-circle" cx="200" cy="200" r="35"
+                        fill="url(#centerGradient)"
+                        stroke="#ff8c00" stroke-width="3"/>
+
+                <!-- 花心细节 -->
+                <circle cx="200" cy="200" r="25" fill="none"
+                        stroke="#ffd700" stroke-width="1" opacity="0.6"/>
+                <circle cx="200" cy="200" r="15" fill="none"
+                        stroke="#ffd700" stroke-width="1" opacity="0.4"/>
+            </svg>
+        </div>
+    </div>
+</body>
+</html>
